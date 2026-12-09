@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΕΣ ΛΕΞΕΙΣ με μικρά γράμματα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+:root{--bg:#0F3B2E;--card:#FFFFFF;--ink:#3A2E2A;--soft:#F3E9D2;--a:#C92A2A;--gold:#F2B705;--green:#2B8A3E;--line:#F1D9A6;--ok:#2B8A3E;--okbg:#EBFBEE;--inbg:#FFFDF5;--inline:#E8A33D;--warn:#C92A2A;--focus:rgba(201,42,42,.22);--ls:.1em}
+body{margin:0;font-family:"Comfortaa","Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 85% 8%,rgba(255,244,200,.9) 0 46px,rgba(255,244,200,.15) 48px 90px,transparent 92px),
+    radial-gradient(ellipse at 50% 120%,#FFFFFF 0 38%,transparent 39%),
+    linear-gradient(#0B2E24 0,#12503C 60%,#1B6B4F 100%) fixed}
+/* χιόνι */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-40px;color:#fff;opacity:.85;animation:snow linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
+@keyframes snow{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(30px,50vh) rotate(180deg)}100%{transform:translate(-10px,105vh) rotate(360deg)}}
+/* γιρλάντα με λαμπάκια */
+.lights{position:relative;z-index:2;display:flex;justify-content:space-around;margin:0;padding:0 0 .4rem;list-style:none;overflow:hidden;white-space:nowrap}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-bottom:3px solid #2F2F2F;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights li{position:relative;width:14px;height:24px;margin-top:12px;border-radius:50%;background:var(--c);box-shadow:0 4px 18px 3px var(--c);animation:blink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights li::before{content:"";position:absolute;top:-6px;left:2px;width:10px;height:8px;border-radius:3px;background:#444}
+@keyframes blink{50%{opacity:.35;box-shadow:0 4px 8px 0 var(--c)}}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:.4rem 1rem 3rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15;font-weight:700;color:#FFF;text-shadow:0 3px 0 #9B1C1C,0 6px 18px rgba(0,0,0,.35)}
+h1 .g{color:var(--gold)}
+.sub{margin:.4rem 0 0;font-size:1.15rem;color:var(--soft)}
+.deco{font-size:3.2rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.levels{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+.levels button{font:700 1.05rem "Comfortaa",sans-serif;border:2px dashed var(--gold);background:#FFF8E6;color:var(--ink);border-radius:12px;padding:.35rem 1rem;cursor:pointer}
+.levels button.on{background:var(--a);border:2px solid var(--gold);color:#fff}
+.levels button.done::after{content:" ⭐"}
+.levels button:disabled{opacity:.5;cursor:not-allowed}
+.meter{flex:1;min-width:140px;height:16px;border-radius:8px;background:repeating-linear-gradient(45deg,#fff 0 10px,#FFE3E3 10px 20px);overflow:hidden;border:2px solid var(--gold)}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--a) 0 10px,#E03131 10px 20px);transition:width .3s}
+.tip{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:var(--ink);margin:.4rem 0 1rem;background:#FFF8E6;border-radius:16px;padding:.5rem .9rem;width:max-content;max-width:100%;border:2px solid var(--line)}
+.key{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 .45rem;border-radius:8px;background:#fff;color:#4A4F5C;border:2px solid #C9CED8;border-bottom-width:4px;font:700 .95rem Arial,sans-serif}
+/* κάρτες σαν δωράκια */
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.row{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"pic st" "word word" "inp inp" "hint hint";justify-items:center;text-align:center;align-items:center;gap:.5rem;background:var(--card);border-radius:22px;padding:1.4rem .9rem 1.1rem;box-shadow:0 8px 20px rgba(0,0,0,.25);border:3px solid #fff;
+  background-image:linear-gradient(90deg,transparent calc(50% - 7px),rgba(201,42,42,.10) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px));}
+.row::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:19px 19px 0 0;background:repeating-linear-gradient(-45deg,var(--a) 0 10px,#fff 10px 20px)}
+.row::after{content:"🎀";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:1.7rem}
+.row .pic{grid-area:pic;width:6rem;height:6rem;font-size:4rem;line-height:1;display:grid;place-items:center;margin-left:2.6rem;border-radius:50%;background:radial-gradient(circle,#FFF8E1 0 60%,#FFE8A3 100%)}
+.row .word,.row .pic{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.row .st{grid-area:st;align-self:start;font-size:1.9rem}
+.row .word{grid-area:word;font-size:clamp(1.6rem,4.6vw,2.1rem);font-weight:700;letter-spacing:var(--ls);color:#9B1C1C;background:#FFF4E0;border-radius:14px;padding:.1rem .7rem;width:max-content;max-width:100%;word-break:break-word;margin:.3rem auto .3rem}
+.row input{grid-area:inp;width:100%;text-align:center;font:700 clamp(1.4rem,4.2vw,1.9rem) "Comfortaa",sans-serif;letter-spacing:var(--ls);border:2px dashed var(--inline);border-radius:14px;padding:.3rem .6rem;background:var(--inbg);color:var(--ink)}
+.row input:focus{outline:none;border-style:solid;box-shadow:0 0 0 5px var(--focus)}
+.row.ok{border-color:var(--ok)}
+.row.ok::before{background:repeating-linear-gradient(-45deg,var(--green) 0 10px,#fff 10px 20px)}
+.row.ok input{border:2px solid var(--ok);background:var(--okbg);color:#2B7A4B}
+.row .hint{grid-area:hint;font-weight:700;font-size:1rem;color:var(--warn)}
+.row .hint:empty{display:none}
+.nocopy{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#9B1C1C;color:#fff;font-weight:700;border-radius:999px;padding:.6rem 1.2rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.nocopy.show{opacity:1}
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(10,30,22,.55);padding:1rem}
+.ov.show{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:28px;padding:1.5rem;text-align:center;width:min(440px,100%);border:4px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.5)}100%{transform:scale(1)}}
+.box .e{font-size:4.5rem;line-height:1}
+.box h2{font-size:2.1rem;margin:.3rem 0;color:var(--a);font-weight:700}
+.box p{font-size:1.2rem;font-weight:700;margin:.3rem 0 1rem}
+.btn{font:700 1.25rem "Comfortaa",sans-serif;border:0;border-radius:999px;padding:.65rem 1.8rem;background:var(--a);color:#fff;cursor:pointer;box-shadow:0 4px 0 #7A1414}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7A1414}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.conf{position:fixed;top:-30px;z-index:30;pointer-events:none;animation:fall 2.8s linear forwards;font-size:1.4rem}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.nmbox input{width:100%;font-weight:700;font-size:1.8rem;font-family:inherit;text-align:center;border:3px solid var(--a);border-radius:16px;padding:.4rem .6rem;margin:.4rem 0 1rem;background:var(--inbg);color:var(--ink)}
+.nmbox input:focus{outline:none;box-shadow:0 0 0 5px var(--focus)}
+.box.final{width:min(660px,100%);max-height:calc(100vh - 2rem);overflow:auto}
+.dip{position:relative;border:8px double var(--a);border-radius:22px;padding:1.4rem 1rem 1rem;margin:.6rem 0 1.1rem;background:#FFFDF6;color:#33363D}
+.dip::before,.dip::after{position:absolute;top:.4rem;font-size:2.2rem}
+.dip::before{content:"🎄";left:.6rem}.dip::after{content:"🎄";right:.6rem}
+.dip .t{font-size:2.3rem;font-weight:700;letter-spacing:.18em;color:var(--a);margin:0}
+.dip .s{font-size:1.2rem;margin:.6rem 0 .2rem}
+.dip .nm{font-size:2.5rem;font-weight:700;display:inline-block;min-width:60%;border-bottom:3px dotted #9AA0AC;padding:0 1rem .2rem;margin:.2rem 0 .6rem;word-break:break-word;color:var(--green)}
+.dip .g{font-size:1.2rem;font-weight:700;margin:.2rem 0 .8rem}
+.dip .st3{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:1.05rem;font-weight:700;margin-bottom:.8rem}
+.dip .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;font-size:1rem}
+.dip .wish{font-size:1.15rem;font-weight:700;color:var(--a)}
+footer{text-align:center;margin-top:1.8rem;color:var(--soft);font-size:1.6rem;letter-spacing:.3em}
+@media (max-width:620px){.row .pic{font-size:3.4rem;width:5rem;height:5rem}.deco{font-size:2.4rem}}
+@media (prefers-reduced-motion: reduce){.box,.conf,.flake,.lights li{animation:none}.conf,.snow{display:none}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  html,body{background:#fff!important}
+  :root{padding:0}
+  .wrap,.nocopy,.conf,#nm,.noprint,.snow,.lights{display:none!important}
+  .ov,.ov.show{position:static;display:block!important;background:none!important;padding:0}
+  .box,.box.final{box-shadow:none;animation:none;width:100%;max-width:none;max-height:none;overflow:visible;background:#fff;padding:0;border:0}
+  .dip{margin:0;padding:2.4rem 2rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dip .t{font-size:3.4rem}.dip .nm{font-size:3.4rem}.dip .s,.dip .g{font-size:1.6rem}.dip .st3{font-size:1.4rem}.dip::before,.dip::after{font-size:3.2rem}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<ul class="lights" id="lights" aria-hidden="true"></ul>
+<div class="wrap">
+  <header>
+    <div><h1>🎄 ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΕΣ ΛΕΞΕΙΣ <span class="g">με μικρά γράμματα</span></h1><p class="sub">Κοίτα την εικόνα και γράψε τη λέξη με μικρά γράμματα. Μην ξεχάσεις τον τόνο!</p></div>
+    <div class="deco" aria-hidden="true">🎅⛄</div>
+  </header>
+  <div class="levels" role="group" aria-label="Επίπεδα"><button data-l="0" class="on">Επίπεδο 1</button><button data-l="1" disabled>Επίπεδο 2</button><button data-l="2" disabled>Επίπεδο 3</button><span class="meter"><i id="meter"></i></span></div>
+  <div class="tip">💡 Το <span class="key">Caps Lock</span> να είναι σβηστό. Για τόνο πάτα <span class="key">;</span> και μετά το γράμμα. Το τελικό <b>ς</b> είναι στο <span class="key">W</span>.</div>
+  <main class="rows" id="rows"></main>
+  <footer aria-hidden="true">❄️ 🎁 🔔 ⭐ 🦌 ❄️</footer>
+</div>
+<div class="ov show" id="nm" role="dialog" aria-modal="true" aria-labelledby="nmh"><div class="box nmbox"><div class="e">🎅</div><h2 id="nmh">Χο χο χο! Γεια σου!</h2><p>Γράψε το όνομά σου:</p><input id="nmin" maxlength="30" autocomplete="off" spellcheck="false" aria-label="Το όνομά σου"><button class="btn" id="nmgo" disabled>Ξεκινάμε ▶</button></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<script>
+const WORDS = [
+  // ως 5 γράμματα
+  ["μήλο","🍎"],["κέικ","🍰"],["ψωμί","🍞"],["πόρτα","🚪"],["τσάι","🍵"],["σκι","🎿"],["βιολί","🎻"],["κρύο","🥶"],["ευχή","🌠"],["πάρτι","🥳"],["μάγος","🧙"],["τζάκι","🔥"],["γλυκό","🍮"],
+  // 6-7 γράμματα
+  ["άγγελος","👼"],["κάλτσα","🧦"],["γιορτή","🎉"],["φαγητό","🍲"],["ομπρέλα","☂️"],["φανάρι","🏮"],["ουρανός","🌌"],["σπιτάκι","🏡"],["φιόγκος","🎀"],["μπαλόνι","🎈"],["τούρτα","🎂"],["δωράκια","🎁"],
+  // 8+ γράμματα
+  ["καλικάντζαρος","👺"],["κουδούνι","🔔"],["αρκουδάκι","🧸"],["γαλοπούλα","🦃"],["μανταρίνι","🍊"],["ζαχαρωτά","🍭"],["μελομακάρονα","🍪"],["εκκλησία","⛪"],["τάρανδος","🦌"],["παιχνίδια","🪁"],["φεγγαράκι","🌙"]
+];
+const MODE = "lower";
+const PER = 10;
+const $ = id => document.getElementById(id);
+const strip = s => s.normalize('NFD').replace(/́/g,'').normalize('NFC');
+const CAPS = w => strip(w.toUpperCase());
+const shown = w => MODE === 'caps' ? CAPS(w) : w;
+const LEVELS = [WORDS.filter(([w]) => [...w].length <= 5), WORDS.filter(([w]) => [...w].length >= 6 && [...w].length <= 7), WORDS.filter(([w]) => [...w].length >= 8)];
+let lv = 0, unlocked = 0, stars = [], mistakes = 0, okCount = 0;
+
+/* ---- στολισμός: χιόνι και λαμπάκια ---- */
+(function decorate(){
+  const sn = $('snow'), chars = ['❄','❅','❆','•'];
+  for(let k=0;k<45;k++){ const f = document.createElement('span'); f.className = 'flake'; f.textContent = chars[k%4];
+    f.style.left = Math.random()*100 + 'vw'; f.style.fontSize = (0.6 + Math.random()*1.3) + 'rem';
+    f.style.animationDuration = (8 + Math.random()*10) + 's'; f.style.animationDelay = (-Math.random()*18) + 's'; sn.appendChild(f); }
+  const li = $('lights'), cols = ['#FF3B3B','#FFD43B','#40C057','#4DABF7','#F783AC'];
+  const n = Math.max(12, Math.round(innerWidth/48));
+  for(let k=0;k<n;k++){ const b = document.createElement('li'); b.style.setProperty('--c', cols[k%5]); b.style.setProperty('--d', (k%3)*0.5 + 's'); li.appendChild(b); }
+})();
+
+function drawLevels(){ document.querySelectorAll('.levels button').forEach((b,k) => { b.classList.toggle('on', k === lv); b.classList.toggle('done', !!stars[k]); b.disabled = k > unlocked; }); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function check(typed, target){
+  if(typed === target) return {ok:true};
+  const t = [...typed], g = [...target];
+  let k = 0; while(k < t.length && k < g.length && t[k] === g[k]) k++;
+  if(k >= t.length) return {ok:false, hint:''};
+  const a = t[k], b = g[k];
+  if(b === undefined) return {ok:false, hint:'✂️ Έγραψες περισσότερα γράμματα!', bad:true};
+  if(MODE === 'caps' && a.toUpperCase() === b) return {ok:false, hint:'🔠 Γράψε με ΚΕΦΑΛΑΙΑ! Πάτα το Caps Lock.', bad:true};
+  if(MODE !== 'caps' && a !== a.toLowerCase()) return {ok:false, hint:'🔡 Γράψε με μικρά γράμματα! Σβήσε το Caps Lock.', bad:true};
+  if(b === 'ς' && a === 'σ') return {ok:false, hint:'Στο τέλος της λέξης γράφουμε ς (το πλήκτρο W).', bad:true};
+  if(MODE !== 'caps' && strip(a) === strip(b)) return {ok:false, hint: strip(b) === b ? '´ Αυτό το γράμμα δεν θέλει τόνο!' : '´ Μην ξεχάσεις τον τόνο! Πάτα ; και μετά το γράμμα.', bad:true};
+  return {ok:false, hint:`Πρόσεξε το ${k+1}ο γράμμα!`, bad:true};
+}
+function start(i){
+  lv = i; mistakes = 0; okCount = 0; drawLevels(); $('meter').style.width = '0';
+  const pick = shuffle(LEVELS[i].slice()).slice(0, PER);
+  $('rows').innerHTML = pick.map(([w, e], k) => `<div class="row" id="r${k}"><div class="pic" aria-hidden="true">${e}</div><div class="word" lang="el">${shown(w)}</div><input id="i${k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Γράψε τη λέξη ${shown(w)}"><div class="st" aria-hidden="true">✏️</div><div class="hint" aria-live="polite"></div></div>`).join('');
+  pick.forEach(([w], k) => {
+    const inp = $('i'+k), row = $('r'+k), target = shown(w); let counted = false;
+    inp.addEventListener('input', () => {
+      let v = inp.value.normalize('NFC').trim(); if(MODE === 'caps') v = strip(v);
+      const r = check(v, target);
+      row.querySelector('.hint').textContent = r.hint || '';
+      if(r.bad && !counted && [...v].length >= [...target].length){ mistakes++; counted = true; }
+      if(r.ok && !row.classList.contains('ok')){
+        row.classList.add('ok'); row.querySelector('.st').textContent = '🎁'; inp.readOnly = true; okCount++;
+        $('meter').style.width = (okCount/PER*100) + '%';
+        const next = [...document.querySelectorAll('.row input')].find(x => !x.readOnly); if(next) next.focus();
+        if(okCount === PER) setTimeout(win, 500);
+      } else if(!r.ok) row.querySelector('.st').textContent = r.bad ? '🤔' : '✏️';
+    });
+  });
+  $('i0').focus({preventScroll:true});
+}
+function confetti(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const s = ['❄️','⭐','🎁','🔔','🎄','✨']; for(let k=0;k<50;k++){ const c = document.createElement('span'); c.className = 'conf'; c.textContent = s[k%s.length]; c.style.left = Math.random()*100 + 'vw'; c.style.animationDelay = Math.random()*.7 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3800); } }
+function win(){
+  const s = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; stars[lv] = Math.max(stars[lv]||0, s); unlocked = Math.max(unlocked, Math.min(2, lv+1)); drawLevels(); confetti();
+  if(lv === 2){ diploma(); return; }
+  $('box').className = 'box';
+  $('box').innerHTML = `<div class="e">🎉</div><h2>Μπράβο!</h2><p>Πέρασες το επίπεδο ${lv+1}!</p><div style="font-size:2.6rem">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><p></p><button class="btn" id="nx">Επόμενο επίπεδο ▶</button>`;
+  $('ov').classList.add('show'); setTimeout(() => $('nx').focus(), 60);
+  $('nx').onclick = () => { $('ov').classList.remove('show'); start(lv + 1); window.scrollTo({top:0, behavior:'smooth'}); };
+}
+const GAME = "Χριστουγεννιάτικες λέξεις με μικρά γράμματα";
+let NAME = '';
+function diploma(){
+  const st = k => '⭐'.repeat(stars[k]||0) + '☆'.repeat(3-(stars[k]||0));
+  $('box').className = 'box final';
+  $('box').innerHTML = `<div class="noprint"><div class="e">🏆</div><h2>Συγχαρητήρια!</h2><p>Τελείωσες και τα 3 επίπεδα!</p></div>
+  <div class="dip"><p class="t">ΔΙΠΛΩΜΑ</p><p class="s">Συγχαρητήρια</p><div class="nm" id="dnm"></div>
+  <p class="g">Τελείωσες και τα 3 επίπεδα στο παιχνίδι «${GAME}»!</p>
+  <div class="st3"><span>Επίπεδο 1: ${st(0)}</span><span>Επίπεδο 2: ${st(1)}</span><span>Επίπεδο 3: ${st(2)}</span></div>
+  <div class="ft"><span>${new Date().toLocaleDateString('el-GR')}</span><span class="wish">🎅 Καλά Χριστούγεννα!</span></div></div>
+  <button class="btn noprint" id="pr">🖨️ Εκτύπωση</button>`;
+  $('dnm').textContent = NAME;
+  $('ov').classList.add('show'); setTimeout(() => $('pr').focus(), 60);
+  $('pr').onclick = () => window.print();
+}
+/* ---- όνομα στην αρχή ---- */
+$('nmin').addEventListener('input', () => { $('nmgo').disabled = !$('nmin').value.trim(); });
+$('nmin').addEventListener('keydown', e => { if(e.key === 'Enter' && $('nmin').value.trim()) $('nmgo').click(); });
+$('nmgo').onclick = () => { NAME = $('nmin').value.trim().replace(/\s+/g,' '); $('nm').classList.remove('show'); $('i0').focus({preventScroll:true}); };
+document.querySelectorAll('.levels button').forEach((b,k) => b.onclick = () => start(k));
+/* ---- όχι αντιγραφή / επικόλληση ---- */
+const nc = document.createElement('div'); nc.className = 'nocopy'; nc.setAttribute('role','status'); document.body.appendChild(nc);
+const noCopy = e => { e.preventDefault(); nc.textContent = '✋ Γράψε τη λέξη μόνος σου, γράμμα γράμμα!'; nc.classList.add('show'); clearTimeout(noCopy.t); noCopy.t = setTimeout(() => nc.classList.remove('show'), 1800); };
+['copy','cut','paste','drop','dragstart'].forEach(ev => document.addEventListener(ev, noCopy, true));
+document.addEventListener('beforeinput', e => { if(/^insertFrom(Paste|Drop|Yank)/.test(e.inputType)) noCopy(e); }, true);
+document.addEventListener('contextmenu', e => { if(e.target.closest('.row')) noCopy(e); }, true);
+document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && ['c','v','x','insert'].includes(e.key.toLowerCase())) noCopy(e); if(e.shiftKey && e.key === 'Insert') noCopy(e); }, true);
+start(0);
+setTimeout(() => $('nmin').focus(), 50);
+</script>
+</body>
+</html>
